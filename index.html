@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>30 天微习惯色块墙 · 慢半拍日记</title>
+  <style>
+    :root {
+      --bg: #F9F6F0;
+      --surface: #FDFBF7;
+      --surface-muted: #F2ECE1;
+      --surface-hover: #EFE8DA;
+      --text-primary: #2D2A26;
+      --text-secondary: #686259;
+      --text-muted: #938C81;
+      --border: #E5DEC9;
+      --border-strong: #D3C9B4;
+      --accent: #B87D64;
+      --accent-soft: #F1E5DF;
+      --shadow-sm: 0 2px 10px rgba(45, 42, 38, 0.04);
+      --shadow-md: 0 12px 32px rgba(45, 42, 38, 0.07);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 40px 20px 88px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      gap: 12px;
+    }
+
+    .series-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .icon-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .header-left {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .month-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .month-arrow {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .month-arrow:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .month-label {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-secondary);
+      letter-spacing: 0.08em;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wall-title {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      color: var(--text-primary);
+      letter-spacing: 0.03em;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 2px 8px;
+      margin-left: -8px;
+      background: transparent;
+      width: 100%;
+      max-width: 340px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .wall-title:hover {
+      background: rgba(229, 222, 201, 0.35);
+    }
+
+    .wall-title:focus {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .stats-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    /* Habit Palette Bar */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .section-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .habit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .habit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+      user-select: none;
+    }
+
+    .habit-chip:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .habit-chip.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+      box-shadow: 0 3px 10px rgba(45, 42, 38, 0.08);
+      font-weight: 500;
+    }
+
+    .habit-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .habit-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .habit-add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px dashed var(--border-strong);
+      background: transparent;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .habit-add-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+      background: var(--bg);
+    }
+
+    /* 30-Day Wall Grid */
+    .wall-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 520px) {
+      .wall-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .card {
+        padding: 18px;
+      }
+    }
+
+    .day-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7px 8px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      user-select: none;
+    }
+
+    .day-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 14px rgba(45, 42, 38, 0.08);
+    }
+
+    .day-tile.is-today {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .day-tile.is-selected {
+      border-color: var(--text-primary);
+      box-shadow: 0 0 0 2px rgba(45, 42, 38, 0.18);
+    }
+
+    .day-tile.has-color {
+      border-color: transparent;
+    }
+
+    .day-tile-mosaic {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      z-index: 0;
+    }
+
+    .day-tile-mosaic.count-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .day-tile-mosaic.count-2 {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .day-tile-mosaic.count-3 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .day-tile-mosaic.count-3 .mosaic-piece:first-child {
+      grid-row: span 2;
+    }
+
+    .day-tile-mosaic.count-4 {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .day-tile-mosaic.count-5,
+    .day-tile-mosaic.count-6 {
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .day-num {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1;
+      align-self: flex-start;
+    }
+
+    .day-tile.has-color .day-num {
+      color: rgba(255, 255, 255, 0.96);
+      text-shadow: 0 1px 3px rgba(45, 42, 38, 0.25);
+    }
+
+    .day-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      width: 100%;
+    }
+
+    .day-today-tag {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(253, 251, 247, 0.88);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .day-note-mark {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      margin-left: auto;
+    }
+
+    .day-tile.has-color .day-note-mark {
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Day Inspector Drawer */
+    .day-inspector {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .inspector-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .inspector-date {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .inspector-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .mini-toggle.checked {
+      color: #FFFFFF;
+      border-color: transparent;
+      font-weight: 500;
+    }
+
+    .note-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .note-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      color: var(--text-primary);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .note-input:focus {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      outline: none;
+    }
+
+    /* Export & Action Bar */
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .action-info h2 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .action-info p {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: var(--text-primary);
+      color: #FDFBF7;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 42, 38, 0.48);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+    }
+
+    .close-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text-primary);
+    }
+
+    .poster-preview-wrap {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .poster-preview-wrap canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .theme-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .theme-opt {
+      flex: 1;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .theme-opt.active {
+      border-color: var(--text-primary);
+      background: var(--surface);
+      font-weight: 600;
+    }
+
+    .color-palette-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .palette-dot {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .palette-dot.selected {
+      border-color: var(--text-primary);
+      transform: scale(1.06);
+    }
+
+    .habit-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .habit-manage-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .habit-manage-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .delete-habit-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .delete-habit-btn:hover {
+      color: #B44C43;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text-primary);
+      color: #FDFBF7;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="topbar">
+      <div class="series-badge">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>慢半拍日记 · Day 6</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="demoBtn" type="button" title="填入或清空示例打卡">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6l2.1 2.1M5.6 18.4l2.1-2.1m8.6-8.6l2.1-2.1"/>
+          </svg>
+          <span id="demoBtnText">填入示例月</span>
+        </button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-pressed="true">
+          <svg id="soundIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          </svg>
+          <span id="soundBtnText">轻音开</span>
+        </button>
+      </div>
+    </div>
+
+    <header class="header">
+      <div class="header-left">
+        <div class="month-nav">
+          <button class="month-arrow" id="prevMonthBtn" type="button" aria-label="上个月">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <span class="month-label" id="monthLabel">2026 · 12</span>
+          <button class="month-arrow" id="nextMonthBtn" type="button" aria-label="下个月">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="title-row">
+          <input class="wall-title" id="wallTitleInput" type="text" value="30 天微习惯色块墙" maxlength="20" aria-label="色块墙标题" />
+        </div>
+        <p class="subtitle">选一个微习惯，点亮今天的莫兰迪色块。月底导出整月色卡。</p>
+      </div>
+      <div class="stats-pill" aria-label="本月统计">
+        <div class="stat-item">
+          <span class="stat-num" id="activeDaysCount">0</span>
+          <span class="stat-label">已点亮天数</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="totalChecksCount">0</span>
+          <span class="stat-label">累计打卡</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="card" aria-label="微习惯与色块墙">
+      <div class="section-head">
+        <span class="section-title">1. 选择当前色笔（点击日期格即打卡）</span>
+        <span class="section-hint">多习惯同天自动拼色</span>
+      </div>
+      <div class="habit-bar" id="habitBar"></div>
+
+      <div class="wall-grid" id="wallGrid" role="grid" aria-label="月度色块墙"></div>
+
+      <div class="day-inspector" id="dayInspector">
+        <div class="inspector-top">
+          <span class="inspector-date" id="inspectorDate">12 月 14 日 · 当日微习惯</span>
+          <div class="inspector-toggles" id="inspectorToggles"></div>
+        </div>
+        <div class="note-row">
+          <input class="note-input" id="dayNoteInput" type="text" maxlength="40" placeholder="记一句今天的小状态（如：早睡半小时，晚风很舒服）" />
+        </div>
+      </div>
+    </section>
+
+    <section class="action-card">
+      <div class="action-info">
+        <h2>生成本月色卡海报</h2>
+        <p>导出 3:4 莫兰迪色卡图，记录一个月的温柔坚持</p>
+      </div>
+      <div class="btn-group">
+        <button class="btn-secondary" id="clearMonthBtn" type="button">清空本月</button>
+        <button class="btn-primary" id="openExportBtn" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>导出整月色卡</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Manage / Add Habit Modal -->
+  <div class="modal-backdrop" id="habitModal" role="dialog" aria-modal="true" aria-labelledby="habitModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="habitModalTitle">管理微习惯色笔</h3>
+        <button class="close-btn" id="closeHabitModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="habit-manage-list" id="habitManageList"></div>
+      <div class="section-title" style="margin-bottom: 8px;">新增微习惯（最多 6 个）</div>
+      <input class="note-input" id="newHabitName" type="text" maxlength="10" placeholder="输入习惯名（如：读十页书）" style="width: 100%;" />
+      <div class="color-palette-grid" id="palettePicker"></div>
+      <button class="btn-primary" id="addHabitConfirm" type="button" style="width: 100%; justify-content: center;">添加到色笔栏</button>
+    </div>
+  </div>
+
+  <!-- Export Poster Modal -->
+  <div class="modal-backdrop" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 class="modal-title" id="exportModalTitle">3:4 整月微习惯色卡</h3>
+        <button class="close-btn" id="closeExportModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="theme-switch">
+        <button class="theme-opt active" data-theme="paper" type="button">米白纸张</button>
+        <button class="theme-opt" data-theme="night" type="button">深夜静谧</button>
+      </div>
+      <div class="poster-preview-wrap">
+        <canvas id="posterCanvas" width="900" height="1200"></canvas>
+      </div>
+      <button class="btn-primary" id="downloadPosterBtn" type="button" style="width: 100%; justify-content: center;">保存 3:4 高清色卡 PNG</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'slow_habit_wall_v1';
+      const MORANDI_SWATCHES = [
+        '#C2836B', '#8EA68B', '#7E97AD', '#D3B17D', '#B48D96', '#9A8C98',
+        '#A3B18A', '#C9ADA7', '#84A59D', '#B5838D', '#8D99AE', '#DDA15E'
+      ];
+
+      const DEFAULT_HABITS = [
+        { id: 'h1', name: '早睡', color: '#C2836B' },
+        { id: 'h2', name: '喝水', color: '#8EA68B' },
+        { id: 'h3', name: '散步', color: '#7E97AD' },
+        { id: 'h4', name: '读十页书', color: '#D3B17D' },
+        { id: 'h5', name: '少看手机', color: '#B48D96' }
+      ];
+
+      const now = new Date();
+      let state = loadState();
+      let currentYear = state.lastYear || now.getFullYear();
+      let currentMonth = state.lastMonth || (now.getMonth() + 1); // 1-12
+      let selectedHabitId = state.habits[0]?.id || 'h1';
+      let selectedDay = (currentYear === now.getFullYear() && currentMonth === now.getMonth() + 1) ? now.getDate() : 1;
+      let posterTheme = 'paper';
+      let pickedColor = MORANDI_SWATCHES[5];
+      let audioCtx = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            return {
+              title: parsed.title || '30 天微习惯色块墙',
+              sound: parsed.sound !== false,
+              habits: Array.isArray(parsed.habits) && parsed.habits.length ? parsed.habits : [...DEFAULT_HABITS],
+              records: parsed.records || {},
+              notes: parsed.notes || {},
+              lastYear: parsed.lastYear,
+              lastMonth: parsed.lastMonth
+            };
+          }
+        } catch (e) {}
+        return {
+          title: '30 天微习惯色块墙',
+          sound: true,
+          habits: [...DEFAULT_HABITS],
+          records: {},
+          notes: {}
+        };
+      }
+
+      function saveState() {
+        state.lastYear = currentYear;
+        state.lastMonth = currentMonth;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {}
+      }
+
+      function monthKey(y = currentYear, m = currentMonth) {
+        return `${y}-${String(m).padStart(2, '0')}`;
+      }
+
+      function dayKey(day, y = currentYear, m = currentMonth) {
+        return `${monthKey(y, m)}-${String(day).padStart(2, '0')}`;
+      }
+
+      function daysInMonth(y, m) {
+        return new Date(y, m, 0).getDate();
+      }
+
+      function playStampSound(isAdding) {
+        if (!state.sound) return;
+        try {
+          if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          const t = audioCtx.currentTime;
+          osc.frequency.setValueAtTime(isAdding ? 520 : 340, t);
+          osc.frequency.exponentialRampToValueAtTime(isAdding ? 680 : 260, t + 0.08);
+          gain.gain.setValueAtTime(0.06, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.1);
+        } catch (e) {}
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function getHabitMap() {
+        const map = {};
+        state.habits.forEach(h => { map[h.id] = h; });
+        return map;
+      }
+
+      function renderAll() {
+        document.getElementById('wallTitleInput').value = state.title;
+        document.getElementById('monthLabel').textContent = `${currentYear} · ${String(currentMonth).padStart(2, '0')}`;
+        document.getElementById('soundBtnText').textContent = state.sound ? '轻音开' : '轻音关';
+        document.getElementById('soundBtn').setAttribute('aria-pressed', String(state.sound));
+        renderHabits();
+        renderGrid();
+        renderInspector();
+        renderStats();
+      }
+
+      function renderHabits() {
+        const bar = document.getElementById('habitBar');
+        bar.innerHTML = '';
+        const mk = monthKey();
+        const totalDays = daysInMonth(currentYear, currentMonth);
+
+        state.habits.forEach(habit => {
+          let count = 0;
+          for (let d = 1; d <= totalDays; d++) {
+            const list = state.records[dayKey(d)] || [];
+            if (list.includes(habit.id)) count++;
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'habit-chip' + (habit.id === selectedHabitId ? ' active' : '');
+          btn.innerHTML = `
+            <span class="habit-swatch" style="background:${habit.color}"></span>
+            <span>${escapeHtml(habit.name)}</span>
+            <span class="habit-count">${count}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selectedHabitId = habit.id;
+            renderHabits();
+          });
+          bar.appendChild(btn);
+        });
+
+        const manageBtn = document.createElement('button');
+        manageBtn.type = 'button';
+        manageBtn.className = 'habit-add-btn';
+        manageBtn.textContent = '+ 编辑色笔';
+        manageBtn.addEventListener('click', openHabitModal);
+        bar.appendChild(manageBtn);
+      }
+
+      function renderGrid() {
+        const grid = document.getElementById('wallGrid');
+        grid.innerHTML = '';
+        const total = daysInMonth(currentYear, currentMonth);
+        const hMap = getHabitMap();
+        const isCurrentMonth = currentYear === now.getFullYear() && currentMonth === now.getMonth() + 1;
+
+        for (let d = 1; d <= total; d++) {
+          const dk = dayKey(d);
+          const checkedIds = (state.records[dk] || []).filter(id => hMap[id]);
+          const noteText = (state.notes[dk] || '').trim();
+          const tile = document.createElement('button');
+          tile.type = 'button';
+          tile.className = 'day-tile';
+          if (checkedIds.length > 0) tile.classList.add('has-color');
+          if (isCurrentMonth && d === now.getDate()) tile.classList.add('is-today');
+          if (d === selectedDay) tile.classList.add('is-selected');
+          tile.setAttribute('aria-label', `${currentMonth}月${d}日，已打卡${checkedIds.length}项`);
+
+          if (checkedIds.length > 0) {
+            const mosaic = document.createElement('div');
+            mosaic.className = `day-tile-mosaic count-${Math.min(checkedIds.length, 6)}`;
+            checkedIds.slice(0, 6).forEach(id => {
+              const piece = document.createElement('div');
+              piece.className = 'mosaic-piece';
+              piece.style.backgroundColor = hMap[id].color;
+              mosaic.appendChild(piece);
+            });
+            tile.appendChild(mosaic);
+          }
+
+          const num = document.createElement('span');
+          num.className = 'day-num';
+          num.textContent = String(d).padStart(2, '0');
+          tile.appendChild(num);
+
+          const meta = document.createElement('div');
+          meta.className = 'day-meta';
+          if (isCurrentMonth && d === now.getDate()) {
+            const tag = document.createElement('span');
+            tag.className = 'day-today-tag';
+            tag.textContent = '今天';
+            meta.appendChild(tag);
+          }
+          if (noteText) {
+            const dot = document.createElement('span');
+            dot.className = 'day-note-mark';
+            meta.appendChild(dot);
+          }
+          tile.appendChild(meta);
+
+          tile.addEventListener('click', () => {
+            selectedDay = d;
+            toggleHabitOnDay(d, selectedHabitId);
+          });
+
+          grid.appendChild(tile);
+        }
+      }
+
+      function toggleHabitOnDay(day, habitId) {
+        const dk = dayKey(day);
+        const list = state.records[dk] ? [...state.records[dk]] : [];
+        const idx = list.indexOf(habitId);
+        let added = false;
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          list.push(habitId);
+          added = true;
+        }
+        if (list.length === 0) {
+          delete state.records[dk];
+        } else {
+          state.records[dk] = list;
+        }
+        playStampSound(added);
+        saveState();
+        renderHabits();
+        renderGrid();
+        renderInspector();
+        renderStats();
+      }
+
+      function renderInspector() {
+        const total = daysInMonth(currentYear, currentMonth);
+        if (selectedDay > total) selectedDay = total;
+        const dk = dayKey(selectedDay);
+        document.getElementById('inspectorDate').textContent = `${currentMonth} 月 ${selectedDay} 日 · 当日微习惯`;
+        const toggles = document.getElementById('inspectorToggles');
+        toggles.innerHTML = '';
+        const list = state.records[dk] || [];
+
+        state.habits.forEach(habit => {
+          const checked = list.includes(habit.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'mini-toggle' + (checked ? ' checked' : '');
+          if (checked) {
+            btn.style.backgroundColor = habit.color;
+          }
+          btn.innerHTML = `<span class="habit-swatch" style="background:${checked ? '#FFFFFF' : habit.color}; width:9px; height:9px;"></span><span>${escapeHtml(habit.name)}</span>`;
+          btn.addEventListener('click', () => toggleHabitOnDay(selectedDay, habit.id));
+          toggles.appendChild(btn);
+        });
+
+        const noteInput = document.getElementById('dayNoteInput');
+        noteInput.value = state.notes[dk] || '';
+      }
+
+      function renderStats() {
+        const total = daysInMonth(currentYear, currentMonth);
+        const hMap = getHabitMap();
+        let activeDays = 0;
+        let totalChecks = 0;
+        for (let d = 1; d <= total; d++) {
+          const list = (state.records[dayKey(d)] || []).filter(id => hMap[id]);
+          if (list.length > 0) {
+            activeDays++;
+            totalChecks += list.length;
+          }
+        }
+        document.getElementById('activeDaysCount').textContent = activeDays;
+        document.getElementById('totalChecksCount').textContent = totalChecks;
+      }
+
+      function openHabitModal() {
+        const modal = document.getElementById('habitModal');
+        renderHabitManageList();
+        renderPalettePicker();
+        modal.classList.add('open');
+      }
+
+      function renderHabitManageList() {
+        const listEl = document.getElementById('habitManageList');
+        listEl.innerHTML = '';
+        state.habits.forEach(habit => {
+          const row = document.createElement('div');
+          row.className = 'habit-manage-item';
+          row.innerHTML = `
+            <div class="habit-manage-left">
+              <span class="habit-swatch" style="background:${habit.color}"></span>
+              <span>${escapeHtml(habit.name)}</span>
+            </div>
+          `;
+          if (state.habits.length > 1) {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'delete-habit-btn';
+            del.textContent = '移除';
+            del.addEventListener('click', () => {
+              state.habits = state.habits.filter(h => h.id !== habit.id);
+              if (selectedHabitId === habit.id) selectedHabitId = state.habits[0].id;
+              saveState();
+              renderHabitManageList();
+              renderAll();
+            });
+            row.appendChild(del);
+          }
+          listEl.appendChild(row);
+        });
+      }
+
+      function renderPalettePicker() {
+        const picker = document.getElementById('palettePicker');
+        picker.innerHTML = '';
+        MORANDI_SWATCHES.forEach(hex => {
+          const dot = document.createElement('button');
+          dot.type = 'button';
+          dot.className = 'palette-dot' + (hex === pickedColor ? ' selected' : '');
+          dot.style.backgroundColor = hex;
+          dot.setAttribute('aria-label', `选择颜色 ${hex}`);
+          dot.addEventListener('click', () => {
+            pickedColor = hex;
+            renderPalettePicker();
+          });
+          picker.appendChild(dot);
+        });
+      }
+
+      function drawPoster() {
+        const canvas = document.getElementById('posterCanvas');
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width;
+        const H = canvas.height;
+        const isPaper = posterTheme === 'paper';
+
+        const bg = isPaper ? '#F9F6F0' : '#1E1D1A';
+        const cardBg = isPaper ? '#FDFBF7' : '#262420';
+        const textMain = isPaper ? '#2D2A26' : '#F4EFE6';
+        const textSub = isPaper ? '#726C63' : '#ABA396';
+        const borderCol = isPaper ? '#E5DEC9' : '#3A3630';
+        const emptyTile = isPaper ? '#F1ECE1' : '#2F2C27';
+
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Outer frame
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 2;
+        roundRect(ctx, 44, 44, W - 88, H - 88, 28);
+        ctx.fillStyle = cardBg;
+        ctx.fill();
+        ctx.stroke();
+
+        // Top meta
+        ctx.fillStyle = textSub;
+        ctx.font = '500 20px Menlo, Monaco, monospace';
+        ctx.fillText(`SLOW HABIT ARCHIVE · ${currentYear}.${String(currentMonth).padStart(2, '0')}`, 88, 114);
+
+        // Title
+        ctx.fillStyle = textMain;
+        ctx.font = '600 44px "Songti SC", "Noto Serif SC", Georgia, serif';
+        ctx.fillText(state.title || '30 天微习惯色块墙', 88, 176);
+
+        // Stats summary
+        const total = daysInMonth(currentYear, currentMonth);
+        const hMap = getHabitMap();
+        let activeDays = 0;
+        let totalChecks = 0;
+        const habitCounts = {};
+        state.habits.forEach(h => { habitCounts[h.id] = 0; });
+
+        for (let d = 1; d <= total; d++) {
+          const list = (state.records[dayKey(d)] || []).filter(id => hMap[id]);
+          if (list.length > 0) {
+            activeDays++;
+            totalChecks += list.length;
+            list.forEach(id => { habitCounts[id] = (habitCounts[id] || 0) + 1; });
+          }
+        }
+
+        ctx.fillStyle = textSub;
+        ctx.font = '400 22px "PingFang SC", sans-serif';
+        ctx.fillText(`本月点亮 ${activeDays} 天 · 累计完成 ${totalChecks} 次微小坚持`, 88, 224);
+
+        // Divider
+        ctx.strokeStyle = borderCol;
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(88, 256);
+        ctx.lineTo(W - 88, 256);
+        ctx.stroke();
+
+        // Grid 6 cols x 5-6 rows
+        const cols = 6;
+        const gap = 16;
+        const gridW = W - 176;
+        const tileSize = Math.floor((gridW - gap * (cols - 1)) / cols);
+        const startX = 88;
+        const startY = 290;
+
+        for (let d = 1; d <= total; d++) {
+          const idx = d - 1;
+          const col = idx % cols;
+          const row = Math.floor(idx / cols);
+          const x = startX + col * (tileSize + gap);
+          const y = startY + row * (tileSize + gap);
+          const list = (state.records[dayKey(d)] || []).filter(id => hMap[id]);
+
+          ctx.save();
+          roundRect(ctx, x, y, tileSize, tileSize, 16);
+          ctx.clip();
+
+          if (list.length === 0) {
+            ctx.fillStyle = emptyTile;
+            ctx.fillRect(x, y, tileSize, tileSize);
+          } else if (list.length === 1) {
+            ctx.fillStyle = hMap[list[0]].color;
+            ctx.fillRect(x, y, tileSize, tileSize);
+          } else if (list.length === 2) {
+            ctx.fillStyle = hMap[list[0]].color;
+            ctx.fillRect(x, y, tileSize / 2, tileSize);
+            ctx.fillStyle = hMap[list[1]].color;
+            ctx.fillRect(x + tileSize / 2, y, tileSize / 2, tileSize);
+          } else if (list.length === 3) {
+            ctx.fillStyle = hMap[list[0]].color;
+            ctx.fillRect(x, y, tileSize / 2, tileSize);
+            ctx.fillStyle = hMap[list[1]].color;
+            ctx.fillRect(x + tileSize / 2, y, tileSize / 2, tileSize / 2);
+            ctx.fillStyle = hMap[list[2]].color;
+            ctx.fillRect(x + tileSize / 2, y + tileSize / 2, tileSize / 2, tileSize / 2);
+          } else {
+            const subCols = list.length <= 4 ? 2 : 3;
+            const subRows = 2;
+            const pw = tileSize / subCols;
+            const ph = tileSize / subRows;
+            list.slice(0, 6).forEach((id, i) => {
+              const sc = i % subCols;
+              const sr = Math.floor(i / subCols);
+              ctx.fillStyle = hMap[id].color;
+              ctx.fillRect(x + sc * pw, y + sr * ph, pw + 0.5, ph + 0.5);
+            });
+          }
+          ctx.restore();
+
+          // Day number
+          ctx.fillStyle = list.length > 0 ? 'rgba(255,255,255,0.92)' : textSub;
+          ctx.font = '600 18px Menlo, Monaco, monospace';
+          ctx.fillText(String(d).padStart(2, '0'), x + 12, y + 30);
+        }
+
+        // Legend section at bottom
+        const legendY = 980;
+        ctx.strokeStyle = borderCol;
+        ctx.beginPath();
+        ctx.moveTo(88, legendY - 26);
+        ctx.lineTo(W - 88, legendY - 26);
+        ctx.stroke();
+
+        let lx = 88;
+        let ly = legendY + 10;
+        state.habits.forEach((h, i) => {
+          const text = `${h.name} ${habitCounts[h.id] || 0}天`;
+          ctx.font = '500 22px "PingFang SC", sans-serif';
+          const tw = ctx.measureText(text).width;
+          if (lx + tw + 60 > W - 88) {
+            lx = 88;
+            ly += 44;
+          }
+          ctx.fillStyle = h.color;
+          roundRect(ctx, lx, ly - 18, 22, 22, 6);
+          ctx.fill();
+          ctx.fillStyle = textMain;
+          ctx.fillText(text, lx + 32, ly);
+          lx += tw + 64;
+        });
+
+        // Footer stamp
+        ctx.fillStyle = textSub;
+        ctx.font = '400 19px "Songti SC", Georgia, serif';
+        ctx.fillText('把细碎的日常，拼成一面属于自己的莫兰迪色块墙。', 88, H - 84);
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, s => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[s]));
+      }
+
+      // Events
+      document.getElementById('wallTitleInput').addEventListener('input', e => {
+        state.title = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 1) { currentMonth = 12; currentYear--; }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 12) { currentMonth = 1; currentYear++; }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('soundBtn').addEventListener('click', () => {
+        state.sound = !state.sound;
+        saveState();
+        renderAll();
+        if (state.sound) playStampSound(true);
+      });
+
+      document.getElementById('dayNoteInput').addEventListener('input', e => {
+        const dk = dayKey(selectedDay);
+        const val = e.target.value;
+        if (val.trim()) state.notes[dk] = val;
+        else delete state.notes[dk];
+        saveState();
+        renderGrid();
+      });
+
+      document.getElementById('clearMonthBtn').addEventListener('click', () => {
+        const mk = monthKey();
+        Object.keys(state.records).forEach(k => { if (k.startsWith(mk)) delete state.records[k]; });
+        Object.keys(state.notes).forEach(k => { if (k.startsWith(mk)) delete state.notes[k]; });
+        saveState();
+        renderAll();
+        showToast('已清空本月色块记录');
+      });
+
+      document.getElementById('demoBtn').addEventListener('click', () => {
+        const total = daysInMonth(currentYear, currentMonth);
+        const ids = state.habits.map(h => h.id);
+        const samplePatterns = [
+          [0, 1], [1, 2], [0, 1, 2], [0], [1, 3], [2, 4], [0, 1, 2, 3],
+          [1], [0, 2], [0, 1, 4], [2, 3], [0, 1], [1, 2, 3], [0, 4],
+          [0, 1, 2], [1, 2], [3, 4], [0, 1, 2, 4], [0, 2], [1, 3]
+        ];
+        for (let d = 1; d <= Math.min(total, 26); d++) {
+          const pat = samplePatterns[(d - 1) % samplePatterns.length];
+          state.records[dayKey(d)] = pat.map(i => ids[i]).filter(Boolean);
+        }
+        state.notes[dayKey(3)] = '晚风很舒服，下楼散步了二十分钟';
+        state.notes[dayKey(14)] = '十点半放下手机，睡了个好觉';
+        saveState();
+        renderAll();
+        showToast('已填入示例色块墙，点击任意格可继续微调');
+      });
+
+      document.getElementById('closeHabitModal').addEventListener('click', () => {
+        document.getElementById('habitModal').classList.remove('open');
+      });
+
+      document.getElementById('addHabitConfirm').addEventListener('click', () => {
+        const input = document.getElementById('newHabitName');
+        const name = input.value.trim();
+        if (!name) return showToast('请先输入微习惯名称');
+        if (state.habits.length >= 6) return showToast('最多保留 6 个色笔，保持极简体验');
+        const id = 'h' + Date.now();
+        state.habits.push({ id, name, color: pickedColor });
+        selectedHabitId = id;
+        input.value = '';
+        saveState();
+        renderHabitManageList();
+        renderAll();
+        showToast(`已添加「${name}」`);
+      });
+
+      document.getElementById('openExportBtn').addEventListener('click', () => {
+        document.getElementById('exportModal').classList.add('open');
+        drawPoster();
+      });
+
+      document.getElementById('closeExportModal').addEventListener('click', () => {
+        document.getElementById('exportModal').classList.remove('open');
+      });
+
+      document.querySelectorAll('.theme-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.theme-opt').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          posterTheme = btn.dataset.theme;
+          drawPoster();
+        });
+      });
+
+      document.getElementById('downloadPosterBtn').addEventListener('click', () => {
+        const canvas = document.getElementById('posterCanvas');
+        const link = document.createElement('a');
+        link.download = `微习惯色块墙_${monthKey()}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('已导出 3:4 高清色卡');
+      });
+
+      ['habitModal', 'exportModal'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) e.target.classList.remove('open');
+        });
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
